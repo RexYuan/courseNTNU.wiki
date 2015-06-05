@@ -1,1 +1,0 @@
-#The Unofficial Definitive Survival Guide to Life at NTNU
