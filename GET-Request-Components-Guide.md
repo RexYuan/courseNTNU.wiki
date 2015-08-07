@@ -14,3 +14,5 @@ You will find below the detailed description for each and every part of the GET 
 6. formS: The grade is course is intended for. Blank for general ed or not restricted, a number(1~4) for every grade(大一 => 1, 大二 => 2, 大三 => 3, 大四 => 4).
 7. classes1: indicator for different offers for different classes of a single department of a single course, blank if course has only offer or for general ed, 1 char if course is offered to more that one class(班別), 1 char being a number(0~9) whichs corresponds to 天干地支(甲乙丙...).
 8. deptGroup: department group/division for which course is intended, blank if department has only one group, a char if department is divided into more than one group, a char being a letter(A~Z), currently only 美術系 is divided into 2 groups(A/B).
+
+p.s. 1: the combination is insurmountable if the approach is checking all possibilities: 9999(code) * 27(course group) * 5(grade) * 12(class) * 27(dept group) = 437356260.
