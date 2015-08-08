@@ -35,6 +35,7 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?
 ```
 
 解讀：
+
 1. `_dc`：未知，通常為一 13 碼的數字，**可留空**
 2. `acadmYear`：學年，以 2015 年秋季（上學期）來說，就是 `1`
 3. `acadmTerm`：學期，秋季課程（上學期）為 `1`，春季課程（下學期）為 `2`
