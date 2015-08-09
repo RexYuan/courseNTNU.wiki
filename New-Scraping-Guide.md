@@ -62,13 +62,13 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?
 http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&term=1&_dc=1439022729278&page=1&start=0&limit=25
 ```
 
-[依照這學期的資料，所有可能的系所代碼（`deptCode`）整理過後的列表](./deptCode_list.md)。
+[依照這學期的資料，所有可能的系所代碼（`deptCode`）整理過後的列表](https://github.com/RexYuan/courseNTNU/wiki/Guide-deptCode-List)。
 
 // 考慮department table是否涵括所有deptCode?
 
 ## 解析 JSON
 
-從 GET Request 得到的回傳資料會是以 JSON 為結構送出。[這學期資工系課程，整理過後的 JSON 範例](./json_example.md)。
+從 GET Request 得到的回傳資料會是以 JSON 為結構送出。[這學期資工系課程，整理過後的 JSON 範例](https://github.com/RexYuan/courseNTNU/wiki/Guide-JSON-Example)。
 考慮包含開頭一小段的擷取：
 
 ```JSON
