@@ -143,16 +143,16 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 
 1. `acadmTerm`：學期，秋季課程（上學期）為 `1`，春季課程（下學期）為 `2`
 2. `acadmYear`：學年，以 2015 年秋季（上學期）來說，就是 `104`
-3. `authorize_p`：**未知**
-4. `authorize_r`：**未知**
-5. `authorize_using`：**未知**
+3. `authorize_p`：授權碼名額？例子
+4. `authorize_r`：**未確定**，允許授權碼比例
+5. `authorize_using`：**未確定**，授權碼選課人數(可能包含預選)
 6. `cancel`：**未知**
 7. `chn_name`：課程中文名稱
-8. `class_name`：大碩合開，若是，該值為 `大碩`
-9. `classes`：**未知**
-10. `comment`：註解，目的不一定。如共同科國文科的註解會解釋該堂是為哪幾個系開設的
-11. `counter`：**未知**
-12. `counter_exceptAuth`：**未知**
+8. `class_name`：開課班級名稱？例子
+9. `classes`：開課班級代碼？例子
+10. `comment`：註解，目的不一定。如共同科國文科的註解會解釋該堂是為哪幾個系開設的。
+11. `counter`：**已廢除**，選課人數(含授權碼)
+12. `counter_exceptAuth`：**已廢除**，選總人數(不含授權碼) 註：此項現改為選課總人數？
 13. `course_avg`：**未知**
 14. `course_code`：課程代碼
 15. `course_group`：課程組，如果一堂課如因有多位教師或時段，有多個選擇，便會以英文字母區隔。如物理教學實習（一）有兩堂課，分別在 `course_group` 為 `A` 與 `B`；而普通物理實驗則有 `A` - `G` 組
@@ -170,28 +170,28 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 27. `for_query`：**未知**
 28. `form_s`：開課年級，為一數字。若為一年級，該值為 `1`
 29. `form_s_name`:開課年級中文名稱，為中文字。若為一年級，該值為 `一`
-30. `full_flag`：**未知**
+30. `full_flag`：**未確定**，課程已滿與否
 31. `gender_restrict`：性別限制，男生為 `M`，女生為 `F`。如田徑（一）有兩堂，該值分別為 `F` 或是 `M`
 32. `hours`：**未知**
 33. `iCounter`：**未知**
-34. `limit`：**未知**
-35. `limit_count_h`：**未知**
-36. `moocs_teach`：**未知**，猜測為未使用的 MOOC 課程
+34. `limit`：聯盟(各校)開放人數？例子
+35. `limit_count_h`：限修人數？例子
+36. `moocs_teach`：MOOC 課程？例子
 37. `not_choose`：**未知**
 38. `option_code`：必／選修，必修或是選修，必修為 `必`，選修為 `選`
 39. `percentage`：**未知**
-40. `restrict`：限制，為一串中文字
-41. `rt`：**未知**
+40. `restrict`：擋修限制
+41. `rt`：遠距教學？例子
 42. `school_avg`：**未知**
 43. `selfTeach`：**未知**，猜測為未使用的自學課程
-44. `selfTeachName`：**未知**，猜測為未使用的自學課程
+44. `selfTeachName`：正課/實驗親授？
 45. `send_time`：**未知**
 46. `serial_no`：開課序號，方便選課系統快速查詢
-47. `status`：**未知**
+47. `status`：停開？例子
 48. `tcode`：**未知**
 49. `teacher`：教師
 50. `time_inf`：時間與開課地點，如 `一 2-4 公館 Ｂ101,`
-51. `tname`：**未知**
+51. `tname`：教師英文姓名（僅在英文版網頁出現）
 52. `week_section1`：**未知**
 53. `week_section2`：**未知**
 54. `week_section3`：**未知**
