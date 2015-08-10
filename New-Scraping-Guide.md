@@ -56,13 +56,13 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?
 目前部份的 GET Request 變數意義還*未知*，但注意到只需要操控 `acadmYear`、`acadmTerm` 和 `deptCode` 就能夠切換學年、學期和系所，因此得到大部份的資料。
 
 ### `deptCode`
-可以從這個 URL 得到在本學期所有可能的系所代碼，同時注意到他的 GET Request 變數都包含在剛剛提到的列表內：
+可以從這個 URL 得到在本學期所有可能的系所代碼：
 
 ```URL
 http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&term=1&_dc=1439022729278&page=1&start=0&limit=25
 ```
 
-[依照這學期的資料，所有可能的系所代碼（`deptCode`）整理過後的列表](https://github.com/RexYuan/courseNTNU/wiki/Guide-deptCode-List)。
+同時注意到他的 GET Request 變數除了 `type`，都包含在剛剛提到的列表內， `type` 代表的是回傳資料的語言，可能值為 `chn`（中文）或 `eng`（英文）。[依照這學期的資料，所有可能的系所代碼（`deptCode`）整理過後的列表](https://github.com/RexYuan/courseNTNU/wiki/Guide-deptCode-List)。
 
 // 考慮department table是否涵括所有deptCode?
 
