@@ -64,8 +64,6 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 
 同時注意到他的 GET Request 變數除了 `type`，都包含在剛剛提到的列表內， `type` 代表的是回傳資料的語言，可能值為 `chn`（中文）或 `eng`（英文）。[依照這學期的資料，所有可能的系所代碼（`deptCode`）整理過後的列表](https://github.com/RexYuan/courseNTNU/wiki/Guide-deptCode-List)。
 
-// 考慮department table是否涵括所有deptCode?
-
 ## 解析 JSON
 
 從 GET Request 得到的回傳資料會是以 JSON 為結構送出。[這學期資工系課程，整理過後的 JSON 範例](https://github.com/RexYuan/courseNTNU/wiki/Guide-JSON-Example)。
@@ -196,5 +194,3 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 53. `week_section2`：**未知。**
 54. `week_section3`：**未知。**
 55. `week_section4`：**未知。**
-
-// 考慮course table是否涵括所有資料以及和deparment table的關係
