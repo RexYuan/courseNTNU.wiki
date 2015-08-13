@@ -1,4 +1,4 @@
-# TABLE department
+## TABLE department
 儲存所有系所資訊
 
 名稱 | 型別 | 意義 | 範例 | 備註
@@ -9,7 +9,7 @@ code | CHAR(4) | 系所代碼 | 9UAA（校際學士班（臺大））／SU47（�
 chn_name | NVARCHAR() | 系所中文名稱 | 資工系／教育輔／理學院／生物多樣學位學程 ...
 eng_name | VARCHAR() | 系所英文名稱 | Department of Computer Science and Information Engineering (Undergraduate)
 
-# TABLE course
+## TABLE course
 儲存所有課程資訊
 
 名稱 | 型別 | 意義 | 範例 |備註
@@ -50,7 +50,7 @@ authorize_using | TINYINT | 授權碼使用人數 | -52
 limit | u_TINYINT | 台大聯盟限修總人數 | 0
 limit_count_h | u_TINYINT | 限修人數 | 50
 
-# TABLE course_record
+## TABLE course_record
 以課程代碼查詢各學期開課記錄用，映射至course之PRIMARY KEY集合。
 
 名稱|型別|意義|範例|備註
