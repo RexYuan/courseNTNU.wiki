@@ -1,4 +1,4 @@
-
+### This guide is now obsolete because of the emergence of new method, but is archived for the sake of reference and potential future application
 A URL for a course page info from 選課系統大綱 will look something like this:
 ```
 http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/SyllabusCtrl?year=103&term=2&courseCode=01UG025&courseGroup=&deptCode=GU&formS=&classes1=&deptGroup
