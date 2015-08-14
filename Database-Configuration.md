@@ -63,16 +63,18 @@ record|TEXT|開課紀錄|1
 
 ## TABLE Votes
 課程投票，映射至course, user
+
 名稱|型別|意義|範例|備註
 ------  |-----|--------            |-------|-----
 VoteId | u_INT | 識別碼              | 1     | PRIMARY KEY, NOT NULL
-CourseId | u_INT | 對應至 TABLE course |       | FOREIGN KEY Courses(CourseId), INDEX, UNIQUE CONSTRAINT(CourseId, UserId), NOT NULL
+CourseId | u_INT | 對應至 TABLE course |       | FOREIGN KEY Courses(CourseId), INDEX, UNIQUE CONSTRAINT(CourseId, UserId), NOT NULL 
 Decision | BOOL | 推或不推          |  1 是推, 2是不推 | NOT NULL
 UserId | u_INT | 對應至 TABLE user |       | FOREIGN KEY Users(UserId), INDEX, UNIQUE CONSTRAINT(CourseId, UserId), NOT NULL
 VoteTime    | TIMESTAMP | 時間戳記          |       | DEFAULT CURRENT_TIMESTAMP ON UPDAT CURRENT_TIMESTAMP, NOT NULL
 
 ## TABLE Users
 用戶
+
 名稱|型別|意義|範例|備註
 ------|-----|--------|-------|-----
 UserId | u_INT   | 識別碼     | 1           | PRIMARY KEY, NOT NULL
