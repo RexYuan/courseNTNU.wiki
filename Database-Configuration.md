@@ -1,4 +1,6 @@
-## TABLE department
+[w3schools SQL tutorial](http://www.w3schools.com/sql/default.asp)
+[SQL Dump](https://gist.github.com/RexYuan/b4fa7394503cb96f6efe)
+## TABLE departments
 儲存所有系所資訊
 
 名稱 | 型別 | 意義 | 範例 | 備註
@@ -9,7 +11,7 @@ code | CHAR(4) | 系所代碼 | 9UAA（校際學士班（臺大））／SU47（�
 chn_name | NVARCHAR() | 系所中文名稱 | 資工系／教育輔／理學院／生物多樣學位學程 ...
 eng_name | VARCHAR() | 系所英文名稱 | Department of Computer Science and Information Engineering (Undergraduate)
 
-## TABLE course
+## TABLE courses
 儲存所有課程資訊
 
 名稱 | 型別 | 意義 | 範例 |備註
@@ -50,14 +52,35 @@ authorize_using | TINYINT | 授權碼使用人數 | -52
 limit | u_TINYINT | 台大聯盟限修總人數 | 0
 limit_count_h | u_TINYINT | 限修人數 | 50
 
-## TABLE course_record
+## TABLE course_records
 以課程代碼查詢各學期開課記錄用，映射至course之PRIMARY KEY集合。
 
 名稱|型別|意義|範例|備註
 ------|-----|--------|-------|-----
-id|INT|PRIMARY KEY|1
+record_id|INT|PRIMARY KEY|1
 course_code|CHAR(7)|課程代碼|CSU0001
 record|TEXT|開課紀錄|1
 
+## TABLE Votes
+課程投票，映射至course, user
+名稱|型別|意義|範例|備註
+------  |-----|--------            |-------|-----
+VoteId | u_INT | 識別碼              | 1     | PRIMARY KEY, NOT NULL
+CourseId | u_INT | 對應至 TABLE course |       | FOREIGN KEY Courses(CourseId), INDEX, UNIQUE CONSTRAINT(CourseId, UserId), NOT NULL
+Decision | BOOL | 推或不推          |  1 是推, 2是不推 | NOT NULL
+UserId | u_INT | 對應至 TABLE user |       | FOREIGN KEY Users(UserId), INDEX, UNIQUE CONSTRAINT(CourseId, UserId), NOT NULL
+VoteTime    | TIMESTAMP | 時間戳記          |       | DEFAULT CURRENT_TIMESTAMP ON UPDAT CURRENT_TIMESTAMP, NOT NULL
 
-//ADD teacher, user, vote, redo record, add info from old method to course
+## TABLE Users
+用戶
+名稱|型別|意義|範例|備註
+------|-----|--------|-------|-----
+UserId | u_INT   | 識別碼     | 1           | PRIMARY KEY, NOT NULL
+FBId   | BIGINT  | FB.id     | 10203739867764562            | UNIQUE INDEX, NOT NULL
+Name   | VARCHAR(255) | FB.name   |  Chih-cheng Yuan           | CHARSET utf8, NOT NULL
+Gender | VARCHAR(255) | FB.gender | male/female | NOT NULL
+Mail   | VARCHAR(255) | FB.mail   |  r1218r1218\u0040gmail.com           | NOT NULL
+Locale | VARCHAR(255) | FB.locale | en_US | NOT NULL
+
+
+//ADD teacher, ~~user, vote,~~ redo record, add info from old method to course
