@@ -66,7 +66,7 @@ record|TEXT|開課紀錄|1
 
 名稱|型別|意義|範例|備註
 ------  |-----|--------            |-------|-----
-VoteId | u_INT | 識別碼              | 1     | PRIMARY KEY, NOT NULL
+VoteId | u_INT | 識別碼              | 1     | PRIMARY KEY, NOT NULL, AUTO_INCREMENT
 CourseId | u_INT | 對應至 TABLE course |       | FOREIGN KEY Courses(CourseId), INDEX, UNIQUE CONSTRAINT(CourseId, UserId), NOT NULL 
 Decision | BOOL | 推或不推          |  1 是推, 2是不推 | NOT NULL
 UserId | u_INT | 對應至 TABLE user |       | FOREIGN KEY Users(UserId), INDEX, UNIQUE CONSTRAINT(CourseId, UserId), NOT NULL
@@ -77,7 +77,7 @@ VoteTime    | TIMESTAMP | 時間戳記          |       | DEFAULT CURRENT_TIMEST
 
 名稱|型別|意義|範例|備註
 ------|-----|--------|-------|-----
-UserId | u_INT   | 識別碼     | 1           | PRIMARY KEY, NOT NULL
+UserId | u_INT   | 識別碼     | 1           | PRIMARY KEY, NOT NULL, AUTO_INCREMENT
 FBId   | BIGINT  | FB.id     | 10203739867764562            | UNIQUE INDEX, NOT NULL
 Name   | VARCHAR(255) | FB.name   |  Chih-cheng Yuan           | CHARSET utf8, NOT NULL
 Gender | VARCHAR(255) | FB.gender | male/female | NOT NULL
