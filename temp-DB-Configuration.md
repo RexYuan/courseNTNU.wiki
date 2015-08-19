@@ -26,7 +26,7 @@
 | ClassCode      	   | classes             | CHAR(1)    | 開課班級代碼     |                          | 見Scraper Guide之classCode
 | Duration    	   | course_kind         | CHAR(1)    | 全/半學期        | H                        | 值為H/F
 | Credit         	   | credit              | FLOAT()    | 學分數           | 3.0                      | 是否有小數之學分數？
-| DeptCode      	   | dept_code           | CHAR(4)    | 開課系所代碼     | SU47                     |
+| DeptId      	   | N/A           | u_INT    | 開課系所識別碼     | 1,23                     |
 | DeptGroup     	   | dept_group          | CHAR()     | 開課組別         |                          |
 | IsEngTeach         | eng_teach           | BOOL       | 全英語授課       | F                        |
 | Grade         	   | form_s              | CHAR(1)    | 開課年級         | 1                        |
