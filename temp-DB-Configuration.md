@@ -33,7 +33,7 @@
 | GenderRestrict	   | gender_restrict     | CHAR(1)    | 性別限制         | N                        | 值為N/M/F
 | IsMOOC    	   | moocs_teach         | BOOL       | MOOCs            | F                        |
 | IsElective    	   | option_code         | CHAR(1)    | 必/選修          | R                        | 值為R/S
-| Restrict           | restrict            | NVARCHAR() | 擋修條件         |                          | 是否有英文?
+| RestrictInfo           | restrict            | NVARCHAR() | 擋修條件         |                          | 是否有英文?
 | RemoteTeach        | rt                  | BOOL       | 遠距授課         | F                        |
 |*selfTeachName      | selfTeachName       | NVARCHAR() | 正課/實驗親授    |                          | 未見使用
 | ChLocation         | split from time_inf | NVARCHAR() | 中文上課地點     | 公館 理圖807          	| 若建立教室表，可改用Id
