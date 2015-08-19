@@ -39,7 +39,7 @@
 | ChLocation         | split from time_inf | NVARCHAR() | 中文上課地點     | 公館 理圖807          	| 若建立教室表，可改用Id
 | EnLocation         | split from time_inf | VARCHAR()  | 英文上課地點     |                          | 同上
 | TimeInfo               | split from time_inf | VARCHAR()  | 上課時間         | 三 8-9, 五 7             | parse日期以及節次
-|*Status             | status              | BOOL       | 是否停開         | F                        |
+|*StatusInfo             | status              | BOOL       | 是否停開         | F                        |
 | ChComment      	   | comment             | NVARCHAR() | 中文註解         |                          |
 | EnComment    	   |                     | VARCHAR()  | 英文註解         |                          |
 | CourseSize         | counter_exceptAuth  | u_TINYINT  | 修課總人數       | 52                       |
