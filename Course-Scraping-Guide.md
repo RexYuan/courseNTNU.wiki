@@ -1,4 +1,4 @@
-# New Scraping Guide
+# Course Scraping Guide
 根據在教務資訊系統中開課查詢的資料，一個系所在某學期開設的資料可藉由對某 URL 做出 GET Request 便能取得以 JSON 形式回傳的資料。一個範例是在 104 學年第 1 學期的資工系，我們可以從以下 URL 得到該學期所通識課程的部分相關資料：
 
 ```URL
@@ -56,15 +56,6 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?
 16. | `page` | 頁數，為正常運作應輸入 `1`或不填。
 
 只需要傳送 `acadmYear`、`acadmTerm` 和 `deptCode` 就能夠切換學年、學期和系所，因此得到大部份的資料。
-
-### `deptCode`
-可以從這個 URL 得到在本學期所有可能的系所代碼：
-
-```URL
-http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&term=1&_dc=1439022729278&page=1&start=0&limit=25
-```
-
-同時注意到他的 GET Request 變數除了 `type`，都包含在剛剛提到的列表內， `type` 代表的是回傳資料的語言，可能值為 `chn`（中文）或 `eng`（英文）。[依照這學期的資料，所有可能的系所代碼（`deptCode`）整理過後的列表](https://github.com/RexYuan/courseNTNU/wiki/Guide-deptCode-List)。
 
 ## 解析 JSON
 
