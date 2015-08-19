@@ -1,4 +1,4 @@
-### Department Code
+### Department Scraping
 經由觀察可分析出以下系所的query網址：
 
 ```URL
