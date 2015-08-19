@@ -1,51 +1,24 @@
-# Course Scraping Guide
-根據在教務資訊系統中開課查詢的資料，一個系所在某學期開設的資料可藉由對某 URL 做出 GET Request 便能取得以 JSON 形式回傳的資料。一個範例是在 104 學年第 1 學期的資工系，我們可以從以下 URL 得到該學期所通識課程的部分相關資料：
+# Course Scraping
+
+## Request Parameters
+根據分析，我們可以藉由GET Request取得各系所開課之JSON 資料。一
+下面以資工系 104 學年第 1 學期為例，我們可以從以下 URL query該學期所開課程的部分相關資料：
 
 ```URL
 http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?_dc=1439021294652&acadmYear=104&acadmTerm=1&chn=&engTeach=N&moocs=N&remoteCourse=N&deptCode=SU47&classCode=&generalCore=&teacher=&language=chinese&action=showGrid&start=0&limit=99999&page=1
 ```
-
-一小段回傳資料的範例如下：
-
-```JSON
-{"acadm_term":"1","acadm_year":"104","authorize_p":"20","authorize_r":"0.40","authorize_using":"-51","cancel":"","chn_name":"線性代數","class_name":"","classes":"","comment":"","counter":"0","counter_exceptAuth":"51","course_avg":"","course_code":"CSU0016","course_group":"","course_kind":"半","credit":"3.0","deleteQ":"","dept_chiabbr":"資工系","dept_code":"SU47","dept_group":"","dept_group_name":"","eng_name":"Linear Algebra","eng_teach":"","exp_hours":"","fillcounter":"","for_query":"","form_s":"2","form_s_name":"二","full_flag":"","gender_restrict":"","hours":"","iCounter":"","limit":"3","limit_count_h":"50","moocs_teach":"","not_choose":"","option_code":"必","percentage":"","restrict":"","rt":"N","school_avg":"","selfTeach":"","selfTeachName":"","send_time":"","serial_no":"3033","status":"","tcode":"","teacher":"陳柏琳","time_inf":"一 2 公館 Ｓ501,五 3-4 公館 Ｓ501,","tname":"","week_section1":"","week_section2":"","week_section3":"","week_section4":""}
-```
-
-## 解析 URL
-注意到整理過後的範例 URL：
-
-```URL
-http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?
-  _dc=1439021294652&
-  acadmYear=104&
-  acadmTerm=1&
-  chn=&
-  engTeach=N&
-  moocs=N&
-  remoteCourse=N&
-  deptCode=SU47&
-  classCode=&
-  generalCore=&
-  teacher=&
-  language=chinese&
-  action=showGrid&
-  start=0&
-  limit=99999&
-  page=1
-```
-
-解讀 GET Request 變數意義：
+其中各參數意義分析如下：
 
 編號 | 變數名稱 | 解讀
 --- | ------- | ----
-1. | `_dc` | Ext.JS 的 GET Request 避免 cache 功能，值為以毫秒為單位的 UNIX POSIX Time，*使用時可不加上此變數。*
+1. | `_dc` | Ext.JS 的disableCaching功能，值為POSIX Time (ms)，*可不加。*
 2. | `acadmYear` | 學年，以 2015 年秋季（上學期）來說，就是 `104`。
-3. | `acadmTerm` | 學期，秋季課程（上學期）為 `1`，春季課程（下學期）為 `2`。
-4. | `chn` | 過濾中文課程名稱，*如要得到全部資料應留空。*
-5. | `engTeach` | 過濾是否為全英語授課課程，其值為 `Y` 或是 `N`，*如要得到全部資料應輸入 `N`或不填。*
-6. | `moocs` | 過濾是否為 MOOCS 課程，其值為 `Y` 或是 `N`，*如要得到全部資料應輸入 `N`或不填。*
-7. | `remoteCourse` | 過濾是否為遠距教學課程，其值為 `Y` 或是 `N`，*如要得到全部資料應輸入 `N`或不填。*
-8. | `deptCode` | 系所代碼，表示系所。
+3. | `acadmTerm` | 學期，秋季課程（上學期）為 `1`，春季課程（下學期）為 `2`，暑期課程為`3`。
+4. | `chn` | 篩選中文課程名稱，*如要得到全部資料應留空。*
+5. | `engTeach` | 是否篩選全英語授課課程，其值為 `Y` 或是 `N`，*如要得到全部資料應輸入 `N`或不填。*
+6. | `moocs` | 是否篩選 MOOCS 課程，其值為 `Y` 或是 `N`，*如要得到全部資料應輸入 `N`或不填。*
+7. | `remoteCourse` | 是否篩選遠距教學課程，其值為 `Y` 或是 `N`，*如要得到全部資料應輸入 `N`或不填。*
+8. | `deptCode` | 系所代碼，表示系所，可見Department Scraping Guide
 9. | `classCode` | 過濾開課班級，其可能值為 `1`（甲班）、`2`（乙班）、`3`（丙班）、`4`（丁班）、`7`（大碩博合開）、`8`（碩博合開）或 `9`（大碩合開），*如要得到全部資料應留空。*
 10. | `generalCore` | 過濾通識核心領域， `1`（藝術與美感）、`2`（哲學思維與道德推理）、`3`（公民素養與社會探究）、`4`（歷史與文化）、`5`（數學與科學思維）、`6`（科學與生命）、`7`（一般通識）或 `8`（所有通識），*如要得到全部資料應留空或是輸入 `8`。*
 11. | `teacher` | 搜尋教師有關，只要教師名稱含有其值便會被搜尋到。
@@ -55,9 +28,9 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?
 15. | `limit` | 要求課程數量，為正常運作應輸入 `99999`或不填。
 16. | `page` | 頁數，為正常運作應輸入 `1`或不填。
 
-只需要傳送 `acadmYear`、`acadmTerm` 和 `deptCode` 就能夠切換學年、學期和系所，因此得到大部份的資料。
+只需加上 `acadmYear`、`acadmTerm` 和 `deptCode` 就能切換學年、學期和系所而得到資料。
 
-## 解析 JSON
+## Response Parsing
 
 從 GET Request 得到的回傳資料會是以 JSON 為結構送出。[這學期資工系課程，整理過後的 JSON 範例](https://github.com/RexYuan/courseNTNU/wiki/Guide-JSON-Example)。
 考慮包含開頭一小段的擷取：
@@ -134,7 +107,7 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?
 
 編號 | 變數名稱 | 解讀
 --- | ------- | ----
-1. | `acadmTerm` | 學期，秋季課程（上學期）為 `1`，春季課程（下學期）為 `2`。
+1. | `acadmTerm` | 學期，秋季課程（上學期）為 `1`，春季課程（下學期）為 `2`，。
 2. | `acadmYear` | 學年，以 2015 年秋季（上學期）來說，就是 `104`。
 3. | `authorize_p` | 授權碼名額。
 4. | `authorize_r` | **未確定**，允許授權碼比例。
