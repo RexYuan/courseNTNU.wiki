@@ -38,7 +38,7 @@
 |*selfTeachName      | selfTeachName       | NVARCHAR() | 正課/實驗親授    |                          | 未見使用
 | ChLocation         | split from time_inf | NVARCHAR() | 中文上課地點     | 公館 理圖807          	| 若建立教室表，可改用Id
 | EnLocation         | split from time_inf | VARCHAR()  | 英文上課地點     |                          | 同上
-| Time               | split from time_inf | VARCHAR()  | 上課時間         | 三 8-9, 五 7             | parse日期以及節次
+| TimeInfo               | split from time_inf | VARCHAR()  | 上課時間         | 三 8-9, 五 7             | parse日期以及節次
 |*Status             | status              | BOOL       | 是否停開         | F                        |
 | ChComment      	   | comment             | NVARCHAR() | 中文註解         |                          |
 | EnComment    	   |                     | VARCHAR()  | 英文註解         |                          |
