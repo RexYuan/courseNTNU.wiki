@@ -1,0 +1,33 @@
+### Department Code
+經由觀察可分析出以下系所的query網址：
+
+```URL
+http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&term=1&_dc=1439022729278&page=1&start=0&limit=25
+```
+
+其中參數意義如下：
+* `type` : 返回查詢結果之語言，`chn`為中文，`eng`為英文。
+* `year` : 查詢之學年
+* `term` : 查詢之學期，`1`為上學期，`2`為下學期，`3`為暑期班。
+
+以下參數經數種數值測試後未見結果改變，
+* `_dc`  : Ext.js之disableCaching功能所自動加上之參數，值為query時之POSIX TIME，可不加。
+* `page` : 頁數?可不加。
+* `start` : 開始?可不加。
+* `limit` : 限制？可不加。
+
+其返回之資料形式推測為JavaScript之Array字串輸出，因使用PHP處理，故需手動處理字串以解析，實作如下：
+```
+function parse_dept_code($dept_str) {
+    $dept_str = substr($dept_str, 1, strlen($dept_str) - 2);
+    $tok = strtok($dept_str , "]");
+    while($tok !== false) {
+      $tok = substr($tok, strpos($tok, "[") + 1);
+      sscanf($tok, "'%*[^']','%[^ ]%[^'']'", $code, $name);
+      $dept_list[$code] = $name;
+      $tok = strtok("]");
+    }
+  
+    return $dept_list;
+}
+```
