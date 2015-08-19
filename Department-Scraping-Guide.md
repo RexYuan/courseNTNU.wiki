@@ -7,7 +7,7 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 
 其中參數意義如下：
 * `type` : 返回查詢結果之語言，`chn`為中文，`eng`為英文。
-* `year` : 查詢之學年
+* `year` : 查詢之學年。
 * `term` : 查詢之學期，`1`為上學期，`2`為下學期，`3`為暑期班。
 
 以下參數經數種數值測試後未見結果改變，
