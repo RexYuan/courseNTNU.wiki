@@ -11,7 +11,7 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 * `term` : 查詢之學期，`1`為上學期，`2`為下學期，`3`為暑期班。
 
 以下參數經數種數值測試後未見結果改變，
-* `_dc`  : Ext.js之disableCaching功能所自動加上之參數，值為query時之POSIX TIME，可不加。
+* `_dc`  : Ext.js之disableCaching功能自動加上之參數，值為POSIX TIME，可不加。
 * `page` : 頁數?可不加。
 * `start` : 開始?可不加。
 * `limit` : 限制？可不加。
