@@ -16,7 +16,11 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 * `start` : 開始?可不加。
 * `limit` : 限制？可不加。
 
-其返回之資料形式推測為JavaScript之Array字串輸出，因使用PHP處理，故需手動處理字串以解析，實作如下：
+其返回之資料形式如下
+```
+[['系所代碼','系所代碼 開課單位名稱'],['系所代碼','系所代碼 開課單位名稱'],...]
+```
+推測為JavaScript之Array字串輸出，因使用PHP處理，故目前需手動處理字串以解析，實作如下：
 ```
 function parse_dept_code($dept_str) {
     $dept_str = substr($dept_str, 1, strlen($dept_str) - 2);
@@ -31,3 +35,10 @@ function parse_dept_code($dept_str) {
     return $dept_list;
 }
 ```
+處理後將會輸出如下關聯式陣列：
+Array
+(
+    [系所代碼] =>   開課單位名稱
+    [系所代碼] =>   開課單位名稱
+    ...
+)
