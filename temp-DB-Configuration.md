@@ -1,3 +1,7 @@
+# Info
+* [w3schools SQL tutorial](http://www.w3schools.com/sql/default.asp)
+* [SQL Dump](https://gist.github.com/RexYuan/b4fa7394503cb96f6efe)
+# Schema
 ## TABLE Departments
 儲存所有系所資訊
 
