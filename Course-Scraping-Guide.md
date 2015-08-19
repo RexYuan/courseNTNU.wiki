@@ -1,4 +1,4 @@
-## Request Parameters
+## Request Analysis
 根據分析，我們可以藉由GET Request取得各系所開課之JSON 資料。
 下面以資工系 104 學年第 1 學期為例，我們可以從以下 URL query該學期所開課程的部分相關資料：
 
