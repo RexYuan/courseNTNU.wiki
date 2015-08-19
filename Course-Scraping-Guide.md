@@ -1,7 +1,7 @@
 # Course Scraping
 
 ## Request Parameters
-根據分析，我們可以藉由GET Request取得各系所開課之JSON 資料。一
+根據分析，我們可以藉由GET Request取得各系所開課之JSON 資料。
 下面以資工系 104 學年第 1 學期為例，我們可以從以下 URL query該學期所開課程的部分相關資料：
 
 ```URL
@@ -157,7 +157,7 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?_dc=1439021294652&ac
 48. | `tcode` | **未知。**
 49. | `teacher` | 教師姓名。
 50. | `time_inf` | 時間與開課地點，如 `一 2-4 公館 Ｂ101,`。
-51. | `tname` | 教師英文姓名（僅在英文版網頁出現）。
+51. | `tname` | 教師英文姓名（僅在英文版系統出現）。
 52. | `week_section1` | **未知。**
 53. | `week_section2` | **未知。**
 54. | `week_section3` | **未知。**
