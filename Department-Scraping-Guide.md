@@ -35,7 +35,7 @@ function parse_dept_code($dept_str) {
     return $dept_list;
 }
 ```
-處理後將會輸出如下關聯式陣列：
+處理後將會輸出格式如下之Associative Array：
 ```php
 Array
 (
