@@ -1,4 +1,4 @@
-### Department Scraping
+## Request Analysis
 經由觀察可分析出以下系所的query網址：
 
 ```URL
@@ -16,6 +16,7 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 * `start` : 開始?可不加。
 * `limit` : 限制？可不加。
 
+## Response Parsing
 其返回之資料形式如下
 ```
 [['系所代碼','系所代碼 開課單位名稱'],['系所代碼','系所代碼 開課單位名稱'],...]
