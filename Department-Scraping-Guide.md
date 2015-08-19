@@ -21,7 +21,7 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&te
 [['系所代碼','系所代碼 開課單位名稱'],['系所代碼','系所代碼 開課單位名稱'],...]
 ```
 推測為JavaScript之Array字串輸出，因使用PHP處理，故目前需手動處理字串以解析，實作如下：
-```
+```php
 function parse_dept_code($dept_str) {
     $dept_str = substr($dept_str, 1, strlen($dept_str) - 2);
     $tok = strtok($dept_str , "]");
@@ -36,9 +36,11 @@ function parse_dept_code($dept_str) {
 }
 ```
 處理後將會輸出如下關聯式陣列：
+```php
 Array
 (
     [系所代碼] =>   開課單位名稱
     [系所代碼] =>   開課單位名稱
     ...
 )
+```
