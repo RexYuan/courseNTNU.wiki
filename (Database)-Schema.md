@@ -79,7 +79,7 @@ VoteTime    | TIMESTAMP | 時間戳記          |       | DEFAULT CURRENT_TIMEST
 ------|-----|--------|-------|-----
 UserId | u_INT   | 識別碼     | 1           | PRIMARY KEY, NOT NULL, AUTO_INCREMENT
 FBId   | u_BIGINT  | FB.id     | 10203739867764562            | UNIQUE INDEX, NOT NULL
-Name   | VARCHAR(255) | FB.name   |  Chih-cheng Yuan           | CHARSET utf8, NOT NULL
+UserName   | VARCHAR(255) | FB.name   |  Chih-cheng Yuan           | CHARSET utf8, NOT NULL
 Gender | VARCHAR(255) | FB.gender | male/female | NOT NULL
 Mail   | VARCHAR(255) | FB.mail   |  r1218r1218\u0040gmail.com           | NOT NULL
 Locale | VARCHAR(255) | FB.locale | en_US | NOT NULL
