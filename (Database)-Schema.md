@@ -82,13 +82,13 @@
 ## TABLE Users
 儲存用戶資料，來源目前只有 Facebook
 
-| 名稱     | 型別         | 意義      | 範例                      |                                      | 備註                     |
-| -------- | ------------ | --------- | ------------------------- | ------------------------------------- |
-| UserId   | u_INT        | 識別碼    | 1,234,14315               | PRIMARY, NOT NULL, AUTO_INCREMENT     |
-| FBId     | u_BIGINT     | FB.id     | 10203739867764562         | UNIQUE, NOT NULL                      |
-| Name     | VARCHAR(255) | FB.name   | Chih-cheng Yuan           | CHARSET utf8, NOT NULL                |
-| Gender   | VARCHAR(255) | FB.gender | male,female               | NOT NULL                              |
-| Locale   | VARCHAR(255) | FB.locale | en_US,zh_TW               | NOT NULL                              |
+| 名稱      | 型別          | 意義      | 範例                      |                                      | 備註                     |
+| -------- | ------------ | --------- | ------------------------- | ------------------------------------- | ---- |
+| UserId   | u_INT        | 識別碼     | 1,234,14315               | PRIMARY, NOT NULL, AUTO_INCREMENT      | |
+| FBId     | u_BIGINT     | FB.id     | 10203739867764562         | UNIQUE, NOT NULL                      | |
+| Name     | VARCHAR(255) | FB.name   | Chih-cheng Yuan           | CHARSET utf8, NOT NULL                | |
+| Gender   | VARCHAR(255) | FB.gender | male,female               | NOT NULL                              | |
+| Locale   | VARCHAR(255) | FB.locale | en_US,zh_TW               | NOT NULL                              | |
 
 ## TABLE Votes
 投票資料，一份投票會對應至投票者和投票課程
