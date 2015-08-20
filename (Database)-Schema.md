@@ -86,7 +86,7 @@
 | ------------ | ------- | ------- | ------- | ---- |
 | DeptRecordId |         |         |         |      |
 | DeptId       |         |         |         |      |
-| DeptRecord   |         |         |         |      |
+| DeptCourseRecord   |         |         |         |      |
 
 ## TABLE Users
 儲存用戶資料，來源目前只有 Facebook
