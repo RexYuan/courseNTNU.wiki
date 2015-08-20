@@ -71,13 +71,21 @@
 | Description | N/A          | TEXT         | 簡短描述     |                           | ALLOW NULL					   |
 
 ## TABLE CourseRecords
-以課程代碼查詢各學期開課記錄用，映射至course之PRIMARY KEY集合。
+以課程代碼查詢同堂課各學期開課記錄用，映射至course之PRIMARY KEY集合。
 
 | 名稱        | 型別    | 意義     | 範例     |備註
 | ----------- | ------- | -------- | -------- |-----
-| RecordId    | INT     | Id       | 1
+| CourseRecordId    | INT     | Id       | 1
 | CourseCode  | CHAR(7) | 課程代碼 | CSU0001
-| Record      | TEXT    | 開課紀錄 | 1
+| CourseRecord      | TEXT    | 開課紀錄 | 1
+
+## TABLE DepartmentRecords
+以系所查詢該系所當學期開課情況
+
+| 名稱          | 型別    | 意義     | 範例     | 備註 |
+| DeptRecordId |         |         |         |      |
+| DeptId       |         |         |         |      |
+| DeptRecord   |         |         |         |      |
 
 ## TABLE Users
 儲存用戶資料，來源目前只有 Facebook
