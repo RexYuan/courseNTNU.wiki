@@ -109,3 +109,5 @@
 | UserId   | u_INT     | 對應至 TABLE user   | 56,810,2030         | FOREIGN Users(UserId), INDEX, UNIQUE(CourseId, UserId), NOT NULL     |
 | Decision | BOOL      | 推或不推            | 0(推),1(不推)       | NOT NULL                                                             |
 | VoteTime | TIMESTAMP | 時間戳記            | 1970-01-01 00:00:01 | DEFAULT CURRENT_TIMESTAMP ON UPDAT CURRENT_TIMESTAMP, NOT NULL       |
+
+## TABLE Leaderboards
