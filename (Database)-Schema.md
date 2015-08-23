@@ -48,16 +48,16 @@
 |*StatusInfo             | status              | BOOL       | 是否停開         | F                        |
 | ChComment      	   | comment             | NVARCHAR() | 中文註解         |                          |
 | EnComment    	   |                     | VARCHAR()  | 英文註解         |                          |
-| CourseSize         | counter_exceptAuth  | u_TINYINT  | 修課總人數       | 52                       |
+| ~~CourseSize~~         | counter_exceptAuth  | u_TINYINT  | 修課總人數       | 52                       |
 | AuthMaxSize        | authorize_p         | u_TINYINT  | 授權碼名額       | 20                       | 尚需觀察，暫無法確定是否更新
 | AuthRate    	   | authorize_r         | FLOAT()    | 授權碼比例       | 0.40                     |
-| AuthUsed	         | authorize_using     | TINYINT    | 授權碼使用人數   | -52                      | 懷疑與預選有關，暫無法解讀
+| ~~AuthUsed~~	         | authorize_using     | TINYINT    | 授權碼使用人數   | -52                      | 懷疑與預選有關，暫無法解讀
 | NTAMaxSize         | limit               | u_TINYINT  | 台大聯盟限修人數 | 0                        | NTA = NTU Triangle Alliance
 | TotalMaxSize       | limit_count_h       | u_TINYINT  | 限修人數         | 50                       |
 | Hour               | 每週授課時數		 | u_TINYINT  | 每週授課時數     | 2     				|
 | Description	   | 課程簡介 		 | TEXT       | 課程簡介         |             			|
 | FreshReserve       | v_reserve_count     | u_TINYINT  | 新生保留人數     | 0                        | ***須從選課系統抓取
-| Distributed        | v_stfseld_deal      | u_TINYINT  | 已分發人數       | 0                        | ***須從選課系統抓取
+| ~~Distributed~~        | v_stfseld_deal      | u_TINYINT  | 已分發人數       | 0                        | ***須從選課系統抓取
 
 ## TABLE Teachers
 儲存教師資料，目前只能手動輸入
