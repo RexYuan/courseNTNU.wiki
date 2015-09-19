@@ -1,6 +1,6 @@
 ## Request Analysis
-根據分析，我們可以藉由GET Request取得各系所開課之JSON 資料。
-下面以資工系 104 學年第 1 學期為例，我們可以從以下 URL query該學期所開課程的部分相關資料：
+根據分析，我們可以藉由 GET Request 取得各系所開課之 JSON 資料。
+下面以資工系 104 學年第 1 學期為例，我們可以從以下 URL query 該學期所開課程的部分相關資料：
 
 ```URL
 http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?_dc=1439021294652&acadmYear=104&acadmTerm=1&chn=&engTeach=N&moocs=N&remoteCourse=N&deptCode=SU47&classCode=&generalCore=&teacher=&language=chinese&action=showGrid&start=0&limit=99999&page=1
@@ -30,7 +30,7 @@ http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofopdlCtrl?_dc=1439021294652&ac
 
 ## Response Parsing
 
-從 GET Request 得到的回傳資料會是以 JSON 為結構送出。[這學期資工系課程，整理過後的 JSON 範例](https://github.com/RexYuan/courseNTNU/wiki/Guide-JSON-Example)。
+從 GET Request 得到的回傳資料會是以 JSON 為結構送出。[104-1資工系課程，整理過後的 JSON 範例](https://gist.github.com/RexYuan/b059800c6e44b074e9f6#file-104-1_cs-json)。
 考慮包含開頭一小段的擷取：
 
 ```JSON
