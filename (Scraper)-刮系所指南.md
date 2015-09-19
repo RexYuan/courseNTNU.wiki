@@ -1,11 +1,13 @@
 ## Request Analysis
-經由觀察可分析出以下系所的query網址：
+經由觀察可分析出以下系所的 query 網址：
 
 ```URL
 http://courseap.itc.ntnu.edu.tw/acadmOpenCourse/CofnameCtrl?type=chn&year=104&term=1&_dc=1439022729278&page=1&start=0&limit=25
 ```
 
-其中參數意義如下：
+解析過後的檔案可參考 [104-1 的所有系所死代碼整理後的對照表](https://gist.github.com/RexYuan/b059800c6e44b074e9f6#file-104-1_dept-md)。
+
+原始資料其中參數意義如下：
 * `type` : 返回查詢結果之語言，`chn`為中文，`eng`為英文。
 * `year` : 查詢之學年。
 * `term` : 查詢之學期，`1`為上學期，`2`為下學期，`3`為暑期班。
