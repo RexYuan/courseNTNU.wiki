@@ -1,7 +1,7 @@
 ## 概觀
 由於新生保留名額，已分發人數等資料必須經由選課系統才能取得，若欲即時更新已分發人數資料，則必須設計出可以自動登入選課系統的Scrapper。
 
-學校的**學生選課系統**共有5部主機可以使用，網址分別為：
+學校的**學生選課系統**共有5部主機可以使用，登入網址分別為：
 ```URL
 http://cos1.ntnu.edu.tw/AasEnrollStudent/LoginCheckCtrl
 http://cos2.ntnu.edu.tw/AasEnrollStudent/LoginCheckCtrl
@@ -9,43 +9,43 @@ http://cos3.ntnu.edu.tw/AasEnrollStudent/LoginCheckCtrl
 http://cos4.ntnu.edu.tw/AasEnrollStudent/LoginCheckCtrl
 http://cos5.ntnu.edu.tw/AasEnrollStudent/LoginCheckCtrl
 ```
-而**在職專班暨EMBA學生選課系統**則有2部可以使用，網址為
+而**在職專班暨EMBA學生選課系統**則有2部可以使用，登入網址為
 ```URL
 http://cos4.ntnu.edu.tw/AasPEnrollStudent/LoginCheckCtrl
 http://cos5.ntnu.edu.tw/AasPEnrollStudent/LoginCheckCtrl
 ```
-所有進行的請求都必須在同一台主機上完成。
+由於cookies，所有進行的請求都必須在同一台主機上完成。
 一般來說由登入至查詢課程的流程如下：
 
 1. 在`LoginCheckCtrl`輸入學號、密碼、驗證碼後點擊`登入`按鈕。
-2. 導向至`IndexCtrl`，點選`下一頁(開始選課)`按鈕。
-3. 導向至`EnrollCtrl?action=go`。
+2. 重新定向至`IndexCtrl`，點選`下一頁(開始選課)`按鈕。
+3. 重新定向至`EnrollCtrl?action=go`。
 4. 載入`StfseldListCtrl`，負責控制`我的選課`。
-5. 點選`登記`，進入課程查詢功能，此時會請求`CourseQueryCtrl?action=query`。
-6. 選擇系所後點選查詢，列出該系所之開課清單，此時會請求`CourseQueryCtrl?action=showGrid&deptCode=系所代碼`。
+5. 點選`登記`，進入課程查詢功能，此時會送出請求`CourseQueryCtrl?action=query`。
+6. 選擇系所後點選查詢，列出該系所之開課清單，此時會送出請求`CourseQueryCtrl?action=showGrid&deptCode=系所代碼`。
 
-接下來就這幾個步驟進行詳細的解析。
+接下來就這幾個步驟進行解析。
 
 ##LoginCheckCtrl
-登入時，會向`LoginCheckCtrl?action=login&id=xxxxxxxxxxxxx`發出POST Request。
+登入時，會向`LoginCheckCtrl?action=login&id=xxxxxxxxxxxxx`送出POST Request。
 
-其中`id`的部分為一由英數字組成，長度13~14之字串，會在每次載入`LoginCheckCtrl`時隨機生成，可以直接由網頁原始碼擷取出，位於第265行之尾部。
+其中`id`的部分為一由英數字組成，長度13~14之字串，於每次載入`LoginCheckCtrl`時生成，目前可直接由html原始碼中取出，位於第265行尾。
 
 接著則是POST所需要的資料：
 
-1. `userid` : 學號，**必須為大寫**(若使用登入系統前端會自動檢查並轉換)。
+1. `userid` : 學號，**字母必須為大寫**(若使用登入系統前端會自動檢查並轉換)。
 2. `password` : 密碼。
 3. `validateCode` : 驗證碼。
 
 很明顯地瓶頸在於驗證碼，不過RexYuan發現到了，點擊`無障礙輸入輔助`按鈕即可以獲得驗證碼之純文字形式。
-經過研究後，此功能會向`ImageBoxFromIndexCtrl`送出請求，而該網址會根據`JSESSIONID`回傳包含驗證碼之JSON，如下：
+分析後，此功能會向`ImageBoxFromIndexCtrl`送出請求，而該網址會根據`JSESSIONID`回傳包含驗證碼之JSON，如下：
 ```JSON
 {success:true,msg:"xxxx"}
 ```
 此處需要注意，若只使用cURL載入`LoginCheckCtrl`，接著請求`ImageBoxFromIndexCtrl`，會發現回傳之JSON的`msg`為空白，這是因為cURL只取得網頁內容，並不會執行Script，導致驗證碼實際上並沒有被生成。
 
 解析連線資料後發現驗證碼由`RandImage`控制，每次向`RandImage`發送請求可以獲得隨機驗證碼之jpg圖片。
-只要先請求`RandImage`後再請求`ImageBoxFromIndexCtrl`即可以正常獲得資料，但其回傳與`RandImage`取得之圖片所顯示之驗證碼並不一致，測試後得知，使用`ImageBoxFromIndexCtrl`回傳之文字資料即可登入系統。
+只要先請求`RandImage`後再請求`ImageBoxFromIndexCtrl`即可正常獲得資料，但其回傳與`RandImage`取得之圖片所顯示之驗證碼並不一致，測試後得知，使用`ImageBoxFromIndexCtrl`回傳之文字資料即可登入系統。
 
 因此，登入系統階段之必須流程如下：
 
@@ -55,11 +55,11 @@ http://cos5.ntnu.edu.tw/AasPEnrollStudent/LoginCheckCtrl
 4. 向`http://cos1.ntnu.edu.tw/AasEnrollStudent/LoginCheckCtrl?action=login&id=ID`發出POST請求以登入系統。
 
 ##IndexCtrl
-成功登入系統後，會被導向至本頁。
+成功登入系統後，會被重新定向至本頁面。
 原以為這樣就登入成功了，但向`EnrollCtrl`、`StfseldListCtrl`、`CourseQueryCtrl`發送請求仍然是回應不合法執行選課系統，
-代表點擊`下一頁(開始選課)`按鈕時絕對有發生什麼。
+代表點擊`下一頁(開始選課)`按鈕時絕對還有其他的動作。
 
-經過逐步執行測試，點擊按鈕後，在被導向至`EnrollCtrl?action=go`之前實際上還送出了一個POST Request，對象是`LoginCtrl`。
+經過逐步測試，點擊按鈕後，在被重新定向至`EnrollCtrl?action=go`之前實際上還送出了一個POST Request，對象是`LoginCtrl`。
 
 POST包含了以下資料：
 
